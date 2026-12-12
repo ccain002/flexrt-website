@@ -1,0 +1,67 @@
+/* FlexRT website - one stylesheet for every page.
+   Colors are set once here; change them in :root. */
+:root {
+  --bg:        #0f1218;   /* page background (near black, blue tint) */
+  --panel:     #181d27;   /* cards and placeholder boxes */
+  --line:      #2a3242;   /* borders */
+  --text:      #dfe3ea;
+  --muted:     #9aa3b2;
+  --accent:    #f6a623;   /* inferno orange (temperature colormap) */
+  --accent2:   #7ad151;   /* viridis green (photoionization colormap) */
+  --sans:      system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --width:     1000px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.6; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.container { max-width: var(--width); margin: 0 auto; padding: 0 24px; }
+
+/* ---------- top bar ---------- */
+.topbar { position: sticky; top: 0; z-index: 10; background: rgba(15, 18, 24, 0.95); border-bottom: 1px solid var(--line); }
+.topbar .container { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 58px; flex-wrap: wrap; }
+.logo { font-weight: 800; font-size: 1.35em; letter-spacing: 0.02em; color: var(--text); }
+.logo span { color: var(--accent); }
+.logo:hover { text-decoration: none; }
+.nav { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 0; font-size: 0.95em; }
+.nav a { color: var(--muted); }
+.nav a:hover, .nav a.current { color: var(--text); text-decoration: none; }
+.nav a.current { border-bottom: 2px solid var(--accent); }
+
+/* ---------- banners ---------- */
+.hero { background: linear-gradient(rgba(10, 12, 18, 0.45), rgba(10, 12, 18, 0.85)), url("../images/banner.jpg") center / cover; padding: 110px 0 90px; }
+.hero h1 { font-size: 3.4em; margin: 0; letter-spacing: 0.02em; }
+.hero .tagline { font-size: 1.3em; color: var(--text); margin: 0.3em 0 0; max-width: 640px; }
+.page-head { background: linear-gradient(rgba(10, 12, 18, 0.7), rgba(10, 12, 18, 0.92)), url("../images/banner.jpg") center / cover; padding: 46px 0 36px; }
+.page-head h1 { margin: 0; font-size: 2.2em; }
+.page-head p { margin: 0.3em 0 0; color: var(--muted); }
+
+/* ---------- content ---------- */
+main { padding: 32px 0 56px; }
+h2 { font-size: 1.45em; margin: 1.8em 0 0.4em; }
+h2:first-child { margin-top: 0.6em; }
+.construction-note { border-left: 4px solid var(--accent); background: var(--panel); padding: 12px 18px; font-style: italic; border-radius: 0 6px 6px 0; }
+.placeholder { border: 1px dashed var(--line); border-radius: 6px; padding: 18px 20px; color: var(--muted); background: rgba(24, 29, 39, 0.5); }
+.placeholder::before { content: "Coming soon: "; color: var(--accent2); font-weight: 600; font-style: normal; }
+
+/* cards (home page) */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 1em 0; }
+.card { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; color: var(--text); }
+a.card:hover { border-color: var(--accent); text-decoration: none; }
+.card h3 { margin: 0 0 0.3em; font-size: 1.1em; color: var(--accent); }
+.card p { margin: 0; color: var(--muted); font-size: 0.95em; }
+.features .card h3 { color: var(--accent2); }
+
+/* ---------- footer ---------- */
+footer { border-top: 1px solid var(--line); padding: 22px 0 30px; color: var(--muted); font-size: 0.9em; }
+
+@media (max-width: 640px) {
+  .hero { padding: 70px 0 56px; }
+  .hero h1 { font-size: 2.5em; }
+  .topbar .container { padding-top: 8px; padding-bottom: 8px; }
+}
+
+/* placeholders inside a card: no second box */
+.card .placeholder { border: none; padding: 0; background: none; }
