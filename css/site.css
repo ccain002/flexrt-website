@@ -90,7 +90,7 @@ h3 { margin: 1.4em 0 0.3em; font-size: 1.15em; color: var(--accent); }
 ol.papers li { margin-bottom: 0.6em; }
 
 /* movies (Gallery page) */
-figure.movie { max-width: 820px; background: var(--panel); }
+figure.movie { max-width: 620px; background: var(--panel); }
 figure.movie video { display: block; width: 100%; height: auto; border-radius: 4px; background: #000; }
 figure.movie figcaption { color: var(--muted); }
 .stills { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
