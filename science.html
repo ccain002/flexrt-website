@@ -36,13 +36,137 @@
 
   <main>
     <div class="container">
-      <p class="construction-note">This page is under construction. Check back soon!</p>
+      <p class="construction-note">This page is under construction: more papers and topics are on the way.</p>
 
-      <h2>Papers by topic</h2>
-      <p class="placeholder">Studies that used FlexRT, grouped by topic, each with a figure and a one-line result.</p>
+      <p>FlexRT has been used to model the end of reionization and the Lyman alpha forest, the beginning of reionization in the JWST era, the morphology of reionization, and new probes such as Lyman alpha emission from ionization fronts and the patchy kinetic Sunyaev-Zel'dovich effect. The papers below are grouped by topic; click a figure to enlarge it.</p>
 
-      <h2>Full list of papers</h2>
-      <p class="placeholder">A complete, chronological list with links.</p>
+      <h2 id="end-of-reionization">The end of reionization: the mean free path and the Lyman alpha forest</h2>
+
+      <div class="paper">
+        <figure><a href="images/papers/ion_history_emissivity.png"><img src="images/papers/ion_history_emissivity.png" alt="Reionization history, mean free path, emissivity, CMB optical depth, photoionization rate and temperature in several reionization models"></a></figure>
+        <div>
+          <h3>A short mean free path at z = 6 favors late and rapid reionization</h3>
+          <p>The first FlexRT study asked which reionization scenarios are consistent with the unexpectedly short mean free path of ionizing photons measured at z = 6. The short mean free path favors reionization that ended late and rapidly, driven by faint galaxies.</p>
+          <p class="ref"><a href="https://arxiv.org/abs/2105.10511">Cain et al. 2021</a>, ApJL 917, L37</p>
+        </div>
+      </div>
+
+      <div class="paper">
+        <figure><a href="images/papers/emissivity_lit_comparison.png"><img src="images/papers/emissivity_lit_comparison.png" alt="Ionizing emissivity in several simulations compared to a galaxy-based model"></a></figure>
+        <div>
+          <h3>The rise and fall of galactic ionizing output</h3>
+          <p>Simulations that match the Lyman alpha forest at z &lt; 6 need the ionizing emissivity of galaxies to drop rapidly just as reionization ends. Using FlexRT with multi-frequency radiative transfer and different models for the ionizing photon sinks, this study found that the drop is likely, at least in part, a real change in the ionizing properties of galaxies rather than an artifact of modeling the IGM.</p>
+          <p class="ref"><a href="https://arxiv.org/abs/2311.13638">Cain et al. 2024</a>, MNRAS 531, 1951</p>
+        </div>
+      </div>
+
+      <div class="paper">
+        <figure><a href="images/papers/stack_xHI_z.png"><img src="images/papers/stack_xHI_z.png" alt="Lower limit on the neutral fraction at z = 5.8 from damping wings"></a></figure>
+        <div>
+          <h3>Neutral islands below z = 6</h3>
+          <p>Stacking the Lyman alpha forest around dark gaps in the Lyman beta forest revealed damping-wing-like features, the first direct evidence for islands of neutral hydrogen below z = 6. FlexRT simulations were used to interpret the measurement, which shows that reionization ended below z = 6.</p>
+          <p class="ref"><a href="https://arxiv.org/abs/2405.12275">Zhu et al. 2024</a>, MNRAS Letters 533, L49 (led by Yongda Zhu)</p>
+        </div>
+      </div>
+
+      <h2 id="galaxies-and-forest">Galaxies and the Lyman alpha forest</h2>
+
+      <div class="paper">
+        <figure><a href="images/papers/gangolli24_sightline.png"><img src="images/papers/gangolli24_sightline.png" alt="Temperature, ionized fraction and photoionization rate around a low-opacity sightline"></a></figure>
+        <div>
+          <h3>Forest opacity and galaxy density</h3>
+          <p>Observations suggest that both the most opaque and the most transmissive sightlines in the Lyman alpha forest pass through under-densities of galaxies. FlexRT simulations show that these observations are most consistent with a late end to reionization, and are relatively insensitive to how the sources cluster.</p>
+          <p class="ref"><a href="https://arxiv.org/abs/2408.08358">Gangolli et al. 2025</a>, JCAP 2025(3), 069 (led by Nakul Gangolli)</p>
+        </div>
+      </div>
+
+      <div class="paper">
+        <figure><a href="images/papers/anisotropic_escape_zhu26b.png"><img src="images/papers/anisotropic_escape_zhu26b.png" alt="Illustration of anisotropic escape of ionizing photons from filaments"></a></figure>
+        <div>
+          <h3>Galaxy under-densities and the clearest forest transmission</h3>
+          <p>JWST slitless spectroscopy of galaxies toward two highly transmissive quasar sightlines confirmed that under-dense regions can host the clearest forest transmission, and gave the first measurement of the two-dimensional cross-correlation between forest transmission and galaxy positions, compared with mock observations from FlexRT.</p>
+          <p class="ref"><a href="https://arxiv.org/abs/2510.09568">Zhu et al. 2026</a>, ApJ 1002, 93 (led by Yongda Zhu)</p>
+        </div>
+      </div>
+
+      <div class="paper">
+        <figure><a href="images/papers/ccf_mock_methods_lugatiman26.png"><img src="images/papers/ccf_mock_methods_lugatiman26.png" alt="Simulated two-dimensional cross-correlation between galaxies and Lyman alpha forest transmission"></a></figure>
+        <div>
+          <h3>Anisotropy of the galaxy/forest cross-correlation</h3>
+          <p>FlexRT was extended to allow sources that emit anisotropically, and used to build mock surveys that follow each forest sightline through redshift. The elongated feature seen in the first cross-correlation measurement most likely reflects sightline selection, galaxy binning and small-sample noise, rather than anisotropic escape of ionizing photons.</p>
+          <p class="ref"><a href="https://arxiv.org/abs/2612.08602">Lugatiman et al. 2026</a>, submitted to JCAP (led by UC Riverside undergraduate Matthew Lugatiman)</p>
+        </div>
+      </div>
+
+      <h2 id="beginning-of-reionization">The beginning of reionization in the JWST era</h2>
+
+      <div class="paper">
+        <figure><a href="images/papers/ion_history_tau.png"><img src="images/papers/ion_history_tau.png" alt="Three reionization histories and their CMB optical depths"></a></figure>
+        <div>
+          <h3>Chasing the beginning of reionization</h3>
+          <p>JWST has found galaxies abundant enough to start reionization early, yet the Lyman alpha forest requires it to end late. This study compared late-ending FlexRT models that start early or late against a wide range of observations: none can yet tell them apart on its own, but together the data mildly prefer a late start.</p>
+          <p class="ref"><a href="https://arxiv.org/abs/2409.02989">Cain et al. 2025</a>, ApJ 980</p>
+        </div>
+      </div>
+
+      <div class="paper">
+        <figure><a href="images/papers/pksz_vs_reion_start_lopez25.png"><img src="images/papers/pksz_vs_reion_start_lopez25.png" alt="Patchy kSZ power versus the redshift at which reionization begins"></a></figure>
+        <div>
+          <h3>The patchy kSZ effect and the earliest galaxies</h3>
+          <p>With the end of reionization fixed by the Lyman alpha forest, the patchy kSZ power in FlexRT simulations correlates tightly with the start of reionization. The South Pole Telescope upper limit then implies that galaxies emitted no more than about one ionizing photon per hydrogen atom before z = 8, for the fiducial source model.</p>
+          <p class="ref"><a href="https://arxiv.org/abs/2507.17817">Lopez et al. 2026</a>, JCAP 2026(5), 074 (led by Garett Lopez)</p>
+        </div>
+      </div>
+
+      <h2 id="morphology">The morphology of reionization and the 21 cm signal</h2>
+
+      <div class="paper">
+        <figure><a href="images/papers/power_vs_k_21cm_sources_sinks.png"><img src="images/papers/power_vs_k_21cm_sources_sinks.png" alt="21 cm power spectrum for several models of IGM absorption and source clustering"></a></figure>
+        <div>
+          <h3>Reionization in a dynamically clumpy universe</h3>
+          <p>How strongly absorption by the clumpy IGM shapes the ionized regions, and the 21 cm power spectrum, depends on how the sources cluster: the IGM matters much more when reionization is driven by faint, weakly clustered galaxies than by bright, strongly clustered ones. This paper also details FlexRT's dynamical sub-grid model.</p>
+          <p class="ref"><a href="https://arxiv.org/abs/2207.11266">Cain et al. 2023</a>, MNRAS 522, 2047</p>
+        </div>
+      </div>
+
+      <h2 id="ifront-emission">Imaging neutral islands with ionization-front emission</h2>
+
+      <div class="paper">
+        <figure><a href="images/papers/neutral_island_lya_wilson24b.png"><img src="images/papers/neutral_island_lya_wilson24b.png" alt="Zoom-in on a simulated neutral island showing gas density, incident ionizing flux, ionization front speed and Lyman alpha emission"></a></figure>
+        <div>
+          <h3>Lyman alpha emission from ionization fronts</h3>
+          <p>Gas inside ionization fronts glows in Lyman alpha. Applying the emission efficiencies measured in high-resolution one-dimensional simulations to FlexRT reionization simulations, the last neutral islands would appear as diffuse structures tens of comoving Mpc across, potentially within reach of an ambitious wide-field narrowband imaging program.</p>
+          <p class="ref"><a href="https://arxiv.org/abs/2406.14625">Wilson et al. 2025</a>, JCAP 2025(1), 066, with the companion paper <a href="https://arxiv.org/abs/2406.14622">Wilson et al. 2025</a>, JCAP 2025(1), 065 (led by Bayu Wilson)</p>
+        </div>
+      </div>
+
+      <h2 id="methods">Methods</h2>
+
+      <div class="paper">
+        <figure><a href="images/papers/rsla_forest_emissivity.png"><img src="images/papers/rsla_forest_emissivity.png" alt="Lyman alpha forest mean transmission and emissivity in reduced speed of light simulations"></a></figure>
+        <div>
+          <h3>The reduced speed of light approximation</h3>
+          <p>Running with a reduced speed of light is, to a good approximation, equivalent to re-scaling the ionizing emissivity with redshift. In parameterized codes like FlexRT, this allows runs up to about 5 times faster without significant loss of accuracy in the Lyman alpha forest.</p>
+          <p class="ref"><a href="https://arxiv.org/abs/2409.11467">Cain 2024</a>, JCAP 2024(12)</p>
+        </div>
+      </div>
+      <p>For the code paper itself, see the <a href="validation.html">Validation</a> page.</p>
+
+      <h2 id="all-papers">Full list of papers</h2>
+      <ol class="papers" reversed>
+        <li>Lugatiman, M., et al. 2026, <i>Anisotropy of the Galaxy/Lyman-&alpha; Forest Cross-Correlation Near the End of Reionization</i>, submitted to JCAP, <a href="https://arxiv.org/abs/2612.08602">arXiv:2612.08602</a></li>
+        <li>Zhu, Y., et al. 2026, <i>Galaxy Underdensities Host the Clearest IGM Ly&alpha; Transmission and Indicate Anisotropic Reionization</i>, ApJ 1002, 93, <a href="https://arxiv.org/abs/2510.09568">arXiv:2510.09568</a></li>
+        <li>Lopez, G., et al. 2026, <i>Probing the ionizing photon output of galaxies near cosmic dawn with the patchy kSZ effect</i>, JCAP 2026(5), 074, <a href="https://arxiv.org/abs/2507.17817">arXiv:2507.17817</a></li>
+        <li>Cain, C., et al. 2025, <i>Chasing the beginning of reionization in the JWST era</i>, ApJ 980, <a href="https://arxiv.org/abs/2409.02989">arXiv:2409.02989</a></li>
+        <li>Gangolli, N., et al. 2025, <i>On the correlation between Ly&alpha; forest opacity and galaxy density in late reionization models</i>, JCAP 2025(3), 069, <a href="https://arxiv.org/abs/2408.08358">arXiv:2408.08358</a></li>
+        <li>Wilson, B., et al. 2025, <i>Imaging reionization's last phases with I-front Lyman-&alpha; emissions</i>, JCAP 2025(1), 066, <a href="https://arxiv.org/abs/2406.14625">arXiv:2406.14625</a></li>
+        <li>Cain, C. 2024, <i>Towards an accurate treatment of the reduced speed of light approximation in parameterized radiative transfer simulations of reionization</i>, JCAP 2024(12), <a href="https://arxiv.org/abs/2409.11467">arXiv:2409.11467</a></li>
+        <li>Cain, C. &amp; D'Aloisio, A. 2024, <i>FlexRT &ndash; A fast and flexible cosmological radiative transfer code for reionization studies I: Code validation</i>, JCAP 2024(12), <a href="https://arxiv.org/abs/2409.04521">arXiv:2409.04521</a></li>
+        <li>Zhu, Y., et al. 2024, <i>Damping Wing-Like Features in the Stacked Ly&alpha; Forest: Potential Neutral Hydrogen Islands at z &lt; 6</i>, MNRAS Letters 533, L49, <a href="https://arxiv.org/abs/2405.12275">arXiv:2405.12275</a></li>
+        <li>Cain, C., et al. 2024, <i>On the rise and fall of galactic ionizing output at the end of reionization</i>, MNRAS 531, 1951, <a href="https://arxiv.org/abs/2311.13638">arXiv:2311.13638</a></li>
+        <li>Cain, C., et al. 2023, <i>The Morphology of Reionization in a Dynamically Clumpy Universe</i>, MNRAS 522, 2047, <a href="https://arxiv.org/abs/2207.11266">arXiv:2207.11266</a></li>
+        <li>Cain, C., et al. 2021, <i>A Short Mean Free Path at z = 6 Favors Late and Rapid Reionization by Faint Galaxies</i>, ApJL 917, L37, <a href="https://arxiv.org/abs/2105.10511">arXiv:2105.10511</a></li>
+      </ol>
     </div>
   </main>
 

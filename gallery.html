@@ -36,13 +36,45 @@
 
   <main>
     <div class="container">
-      <p class="construction-note">This page is under construction. Check back soon!</p>
+      <h2 id="movies">Movies</h2>
+      <p>These movies show a FlexRT simulation of reionization in a box 200 cMpc/<i>h</i> across, for the "late start, late end" reionization model of <a href="https://arxiv.org/abs/2409.02989">Cain et al. (2025)</a>. They are also on <a href="https://ccain002.github.io/visualizations.html#flexrt-movies">Christopher Cain's Visualizations page</a>.</p>
 
-      <h2>Movies</h2>
-      <p class="placeholder">Movies of FlexRT reionization simulations.</p>
+      <figure class="movie">
+        <video controls loop muted playsinline preload="none" poster="images/posters/flexrt_cube_intro.jpg" aria-label="Rotating cube of a FlexRT reionization simulation, switching between the ionized fraction, photoionization rate, temperature, and mean free path as reionization proceeds">
+          <source src="videos/flexrt_cube_intro.mp4" type="video/mp4">
+        </video>
+        <figcaption>The simulation box from z = 14 to z = 4.8, with one corner cut away to show the inside. Ionized bubbles (white) appear around the first galaxies, grow, and merge until the whole box is ionized. Along the way, the movie switches between the ionized fraction, the hydrogen photoionization rate, the gas temperature, and the mean free path of ionizing photons.</figcaption>
+      </figure>
 
-      <h2>Images</h2>
-      <p class="placeholder">Still images and figures.</p>
+      <figure class="movie">
+        <video controls loop muted playsinline preload="none" poster="images/posters/flexrt_volume_wholebox.jpg" aria-label="Four see-through 3D views of the whole FlexRT simulation box, showing the ionization fronts, the photoionization rate, the mean free path, and the gas temperature as reionization proceeds">
+          <source src="videos/flexrt_volume_wholebox.mp4" type="video/mp4">
+        </video>
+        <figcaption>The whole box from z = 14 to z = 4.8, shown as a see-through 3D volume in four panels that play together. The top left panel shows the ionization fronts (red), which mark the edges of the ionized bubbles. The other three show the hydrogen photoionization rate, the mean free path of ionizing photons, and the gas temperature in ionized gas, each colored from lower (blue) to higher (orange) than its median value in ionized gas at that time. Note the high photoionization rate and long mean free path in the largest bubbles, and the hot gas that has just been ionized. At the end, the last neutral island is surrounded by gas with a low photoionization rate and a short mean free path.</figcaption>
+      </figure>
+
+      <figure class="movie">
+        <video controls loop muted playsinline preload="none" poster="images/posters/flexrt_lightcone.jpg" aria-label="Light cone through a FlexRT reionization simulation, revealed from redshift 12 to redshift 4.8">
+          <source src="videos/flexrt_lightcone.mp4" type="video/mp4">
+        </video>
+        <figcaption>The same simulation viewed as a light cone: a slice along the line of sight in which each column shows the universe at the redshift from which light would reach us. From left to right, the universe gets older and the ionized regions grow and merge. Note the hot gas (yellow) in recently ionized regions, and the last neutral islands (dark patches) that survive below z = 6.</figcaption>
+      </figure>
+
+      <h2 id="images">Images</h2>
+      <div class="stills">
+        <figure>
+          <a href="images/ion_field_one_panel.png"><img src="images/ion_field_one_panel.png" alt="Map of neutral and ionized regions in a 200 Mpc/h FlexRT simulation"></a>
+          <figcaption>Neutral (black) and ionized (white) regions in a slice through a 200 cMpc/<i>h</i> FlexRT simulation.</figcaption>
+        </figure>
+        <figure>
+          <a href="images/banner.jpg"><img src="images/banner.jpg" alt="Slices through a FlexRT simulation showing the ionized fraction, photoionization rate, temperature, and mean free path"></a>
+          <figcaption>Slices through a FlexRT simulation at the midpoint of reionization, in four quantities: the ionized fraction, the photoionization rate, the gas temperature and the mean free path of ionizing photons.</figcaption>
+        </figure>
+        <figure>
+          <a href="images/papers/neutral_island_lya_wilson24b.png"><img src="images/papers/neutral_island_lya_wilson24b.png" alt="Zoom-in on a neutral island in a FlexRT simulation"></a>
+          <figcaption>A neutral island near the end of reionization: gas density, ionizing flux on the ionization fronts, front speed, and Lyman alpha emission. From <a href="https://arxiv.org/abs/2406.14625">Wilson et al. (2025)</a>.</figcaption>
+        </figure>
+      </div>
     </div>
   </main>
 
