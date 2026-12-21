@@ -67,7 +67,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 30px; color: var(--m
 .card .placeholder { border: none; padding: 0; background: none; }
 
 /* figures, tables, lists and code (content pages) */
-figure { margin: 1.4em 0; background: #fff; padding: 10px; border-radius: 6px; }
+figure { max-width: 620px; margin: 1.4em auto; background: #fff; padding: 10px; border-radius: 6px; }
 figure img { display: block; width: 100%; height: auto; }
 figcaption { color: #333; font-size: 0.88em; margin-top: 8px; line-height: 1.45; }
 figcaption a { color: #b35c00; }
