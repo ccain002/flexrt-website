@@ -39,13 +39,13 @@
       <p class="construction-note">This website is under construction. Check back soon!</p>
 
       <h2>What is FlexRT?</h2>
-      <p class="placeholder">A short description of FlexRT and what it is used for.</p>
+      <p>FlexRT (Flexible Radiative Transfer) is a fast, adaptive ray-tracing code for simulating cosmic reionization. It post-processes the density fields and galaxy catalogs of cosmological simulations, following the ionizing radiation from the first galaxies as it reionizes the intergalactic medium, and tracks the ionization state and temperature of the gas. A flexible sub-grid model for the intergalactic opacity, calibrated on high-resolution radiative hydrodynamics simulations, lets FlexRT model the end of reionization in volumes hundreds of megaparsecs across in a few hours on a single node. It is developed by Christopher Cain and Anson D'Aloisio and is described in <a href="https://arxiv.org/abs/2409.04521">Cain &amp; D'Aloisio (2024)</a>.</p>
 
       <h2>Key features</h2>
       <div class="cards features">
-        <div class="card"><h3>Adaptive ray tracing</h3><p class="placeholder">A one-line summary.</p></div>
-        <div class="card"><h3>Sub-grid opacity</h3><p class="placeholder">A one-line summary.</p></div>
-        <div class="card"><h3>Speed and accuracy</h3><p class="placeholder">A one-line summary.</p></div>
+        <div class="card"><h3>Adaptive ray tracing</h3><p>Rays are cast, split and merged on HEALPix spheres, so the cost is nearly independent of the number of sources.</p></div>
+        <div class="card"><h3>Sub-grid opacity</h3><p>A dynamical model for the ionizing photon sinks below the grid scale, calibrated on high-resolution radiative hydrodynamics simulations.</p></div>
+        <div class="card"><h3>Speed and accuracy</h3><p>Accuracy parameters that trade run time against precision, tested against established radiative transfer codes.</p></div>
       </div>
 
       <h2>News</h2>

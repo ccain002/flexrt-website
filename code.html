@@ -36,28 +36,68 @@
 
   <main>
     <div class="container">
-      <p class="construction-note">This page is under construction. Check back soon!</p>
+      <p class="construction-note">This page is under construction: more sections are on the way.</p>
 
       <h2>Overview</h2>
-      <p class="placeholder">What FlexRT computes and the organizing idea behind it: an easy trade-off between speed and accuracy.</p>
+      <p>FlexRT (Flexible Radiative Transfer) is a fast, adaptive ray-tracing code for simulating cosmic reionization. It post-processes a time series of density fields and ionizing-source catalogs from an external N-body or hydrodynamics simulation, and follows the propagation of ionizing radiation, the ionization state of hydrogen and helium, the gas temperature, and the reionization history of every cell on a uniform grid.</p>
+      <p>The organizing principle of FlexRT is to let the user trade off easily between speed and accuracy, so that modest parameter-space studies are possible and the sources of model error are well understood. Two design choices make this possible:</p>
+      <ul class="points">
+        <li><strong>Adaptive ray tracing with aggressive ray merging</strong>, so that the cost is nearly independent of the number of sources and the angular resolution can be traded against run time.</li>
+        <li><strong>A flexible treatment of the intergalactic opacity</strong>, so that FlexRT can run on cells of about 1 cMpc/<i>h</i> while still accounting for the ionizing photon sinks that the grid does not resolve.</li>
+      </ul>
+      <p>The code is described and tested in <a href="https://arxiv.org/abs/2409.04521">Cain &amp; D'Aloisio (2024)</a>; see the <a href="validation.html">Validation</a> page.</p>
 
       <h2>Adaptive ray tracing</h2>
-      <p class="placeholder">How ionizing photons are traced from sources through the simulation volume.</p>
-
-      <h2>Sub-grid treatment of the intergalactic opacity</h2>
-      <p class="placeholder">How FlexRT models absorption by small-scale gas structure that the simulation grid does not resolve.</p>
+      <p>Ionizing photons are carried by rays, photon packets cast from the sources and followed through the grid. FlexRT uses the HEALPix scheme (<a href="https://arxiv.org/abs/astro-ph/0409513">G&oacute;rski et al. 2005</a>) to set the ray directions, building on the adaptive ray tracing methods of <a href="https://arxiv.org/abs/astro-ph/0111033">Abel &amp; Wandelt (2002)</a> and <a href="https://arxiv.org/abs/astro-ph/0612406">Trac &amp; Cen (2007)</a>.</p>
+      <ul class="points">
+        <li><strong>Casting.</strong> Every time step, each cell that holds sources emits rays along the 12 &times; 4<sup><i>l</i></sup> directions of a HEALPix sphere of level <i>l</i> (12, 48 or 192 directions). The sphere is given a random rotation every step, so that its fixed pixel pattern leaves no imprint on the radiation field.</li>
+        <li><strong>Propagation.</strong> Rays advance one cell per time step. As a ray crosses a cell its optical depth is computed and the absorbed photons are deposited there. A ray is deleted once it has lost almost all of its photons.</li>
+        <li><strong>Splitting.</strong> Rays spread apart as they travel away from a source. To keep a minimum number of rays per cell, a ray splits into four child rays at the next HEALPix level once it has travelled far enough.</li>
+        <li><strong>Merging.</strong> The brightest rays in the box are exempt from merging. All other rays in a cell that point in nearly the same direction (the same pixel of a randomly oriented HEALPix sphere) are merged into one, conserving photons. This caps the number of rays per cell, which is what makes the run time nearly independent of the number of sources.</li>
+      </ul>
+      <p>The number of rays exempt from merging and the casting level are the main accuracy knobs: more rays give a less noisy radiation field at a higher cost.</p>
 
       <h2>Standard and generalized opacity modes</h2>
-      <p class="placeholder">The two ways FlexRT solves the radiative transfer equation, and when to use each.</p>
+      <p>FlexRT can solve the radiative transfer equation in two ways.</p>
+      <h3>Standard mode</h3>
+      <p>The neutral hydrogen density is assumed to be resolved on the scale of a cell. The photoionization rate follows from the photons absorbed in the cell, and the ionized fraction is advanced with the time-averaged, iterative scheme of the C<sup>2</sup>-Ray code (<a href="https://arxiv.org/abs/astro-ph/0508416">Mellema et al. 2006</a>). The temperature is evolved with photoheating and cooling by recombinations, collisional excitation, free-free emission and Compton scattering. This mode is the right choice when ionization fronts are resolved or their internal structure matters.</p>
+      <h3>Generalized opacity mode</h3>
+      <p>Here the neutral density is replaced by an effective absorption coefficient, the inverse of the ionizing photon mean free path, which can be any user-supplied function of redshift, time since the cell was reionized, density, the local photoionization rate, ionized fraction, temperature and frequency. Ionization fronts are treated as thin screens that sweep across a cell at a speed set by the incoming photon flux, and FlexRT keeps track of how much of each cell has been ionized and when. The photoionization rate in the ionized part of a cell is iterated to be self-consistent with the mean free path. Post-ionization-front temperatures follow the fit of <a href="https://arxiv.org/abs/1807.09282">D'Aloisio et al. (2019)</a>. This mode is designed for large-volume runs in which ionization fronts are not resolved.</p>
+
+      <h2>Sub-grid treatment of the intergalactic opacity</h2>
+      <p>On 1 cMpc/<i>h</i> cells, the clumpy, self-shielded gas that absorbs most ionizing photons near the end of reionization is far below the grid scale. In generalized opacity mode, FlexRT's fiducial opacity is the dynamical sub-grid sinks model introduced in <a href="https://arxiv.org/abs/2105.10511">Cain et al. (2021)</a> and detailed in <a href="https://arxiv.org/abs/2207.11266">Cain et al. (2023)</a>.</p>
+      <p>The model is calibrated on a suite of high-resolution radiative hydrodynamics simulations (1024<sup>3</sup> cells in 1 cMpc/<i>h</i> boxes; <a href="https://arxiv.org/abs/2002.02467">D'Aloisio et al. 2020</a>) that span different reionization redshifts, photoionization rates and large-scale densities. From each of them the mean free path is measured directly, so that the model captures the absorption by self-shielded gas and its evolution as the gas is heated and pressure-smoothed after reionization, which a simple clumping factor cannot. Each FlexRT cell then evolves its own mean free path, interpolated from these simulations according to its own density, reionization redshift and photoionization rate history.</p>
+      <p>Three versions of the model are included:</p>
+      <table>
+        <tr><th>Version</th><th>What it includes</th></tr>
+        <tr><td>Full model</td><td>Pressure smoothing of the gas after it is ionized, and unresolved self-shielded systems</td></tr>
+        <tr><td>Relaxed limit</td><td>The fully relaxed (long after reionization) result only; ignores small, short-lived sinks</td></tr>
+        <tr><td>Equilibrium</td><td>Absorptions in photoionization equilibrium only, with no excess clumping</td></tr>
+      </table>
+      <p>A constant clumping factor can be applied on top of any of them.</p>
+
+      <h2>Multi-frequency radiative transfer and recombination radiation</h2>
+      <p>FlexRT can follow several photon energies at once, with the photons of a power-law spectrum split among frequency bins and the opacity in each bin scaled with the hydrogen photoionization cross section. It can also include ionizing recombination radiation as an extra source of photons. Both were introduced in <a href="https://arxiv.org/abs/2311.13638">Cain et al. (2024)</a>.</p>
 
       <h2>The reduced speed of light</h2>
       <p class="placeholder">The re-scaling of the emissivity that lets reduced speed of light runs reproduce full speed of light results.</p>
 
       <h2>A FlexRT time step</h2>
+      <p>Each time step lasts a fixed fraction of the time light takes to cross one cell. In order, a step:</p>
+      <ol class="steps">
+        <li>advances every ray by one cell, computing its optical depth and depositing the absorbed photons;</li>
+        <li>solves for the photoionization rates and the ionization state of each cell (iterating with the mean free path in generalized opacity mode);</li>
+        <li>merges rays, then splits the rays that have travelled far enough;</li>
+        <li>updates the heating and cooling rates and the gas temperature;</li>
+        <li>casts new rays from the sources;</li>
+        <li>applies the cosmic expansion and, when the next snapshot of the input simulation is reached, reads its density field and source catalog;</li>
+        <li>every few steps, writes a summary of global averages.</li>
+      </ol>
       <p class="placeholder">A schematic diagram of the steps in one time step.</p>
 
       <h2>Outputs and performance</h2>
-      <p class="placeholder">What a run produces, and how long typical runs take.</p>
+      <p>At each snapshot redshift FlexRT writes the full state of the grid: density, temperature, the ionized fractions of hydrogen and helium, photoionization rates, mean free paths, heating and cooling rates, and the reionization redshift and ionization-front history of every cell. A text file of global averages (ionized fractions, photoionization rate, temperature, mean free path, photon counts) is written every few steps, and runs can be restarted from saved snapshots.</p>
+      <p>FlexRT is parallelized with OpenMP on a single node. The cost scales roughly as the fourth power of the number of cells per side, is nearly independent of the number of sources, and grows as reionization proceeds and more rays are in flight. For example, a 200<sup>3</sup>-cell, 200 cMpc/<i>h</i> reionization simulation in generalized opacity mode with the full sub-grid model, run to <i>z</i> = 4.8 at the full speed of light, takes about 11 hours on one 112-core node (<a href="https://arxiv.org/abs/2409.02989">Cain et al. 2024</a>). In the validation tests, merging rays ran about 7 times faster than not merging, with half the memory, while changing the global ionized fraction and mean photoionization rate by only 1-2%.</p>
     </div>
   </main>
 

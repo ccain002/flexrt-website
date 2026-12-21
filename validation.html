@@ -36,16 +36,30 @@
 
   <main>
     <div class="container">
-      <p class="construction-note">This page is under construction. Check back soon!</p>
+      <p class="construction-note">This page is under construction: more sections are on the way.</p>
+
+      <p>The basic machinery of FlexRT is documented and put through a battery of validation tests in <a href="https://arxiv.org/abs/2409.04521">Cain &amp; D'Aloisio (2024)</a>. Both opacity modes are tested against established radiative transfer codes, and a full reionization simulation is compared with the RadHydro code.</p>
 
       <h2>Code comparison tests</h2>
-      <p class="placeholder">Comparisons with other radiative transfer codes on the standard tests of the Cosmological Radiative Transfer Codes Comparison Project.</p>
+      <p>FlexRT was run on the static-density tests 1 to 4 of the Cosmological Radiative Transfer Codes Comparison Project (<a href="https://arxiv.org/abs/astro-ph/0603199">Iliev et al. 2006</a>). The figure below shows the simplest of them: the growth of an HII region around a single isotropic source in a uniform, isothermal medium. The first two columns compare maps of the neutral fraction, cut through the center of the expanding HII region, in FlexRT's standard mode to the same test run with the C<sup>2</sup>-Ray code. The other two columns compare FlexRT's generalized opacity mode to the IFT code. The agreement between FlexRT and these established codes holds across the full set of tests.</p>
+      <figure>
+        <a href="images/flexrt_vs_crtcp.png"><img src="images/flexrt_vs_crtcp.png" alt="FlexRT compared to C2-Ray and IFT on an isolated HII region test"></a>
+        <figcaption>FlexRT in standard mode compared with C<sup>2</sup>-Ray, and in generalized opacity mode compared with IFT, on the isolated HII region test. From <a href="https://arxiv.org/abs/2409.04521">Cain &amp; D'Aloisio (2024)</a>.</figcaption>
+      </figure>
 
       <h2>Comparison with RadHydro</h2>
-      <p class="placeholder">Maps of the ionization field and ionizing background in a full reionization simulation, compared with the RadHydro code.</p>
+      <p>FlexRT was also compared with the RadHydro code of <a href="https://arxiv.org/abs/astro-ph/0612406">Trac &amp; Cen (2007)</a>, which uses an adaptive ray tracing algorithm similar to FlexRT's, in a 200 cMpc/<i>h</i> reionization simulation with 200<sup>3</sup> cells. The figure compares maps of the ionization field in RadHydro (top row) and FlexRT (middle row); the bottom row shows the differences. The two codes produce nearly the same ionized regions. Similar comparisons show that FlexRT also captures the growth of, and fluctuations in, the ionizing background during and after reionization.</p>
+      <figure>
+        <a href="images/flexrt_vs_radhydro.png"><img src="images/flexrt_vs_radhydro.png" alt="Ionization maps from RadHydro and FlexRT with difference maps"></a>
+        <figcaption>Ionization maps from RadHydro (top) and FlexRT (middle), and their differences (bottom). From <a href="https://arxiv.org/abs/2409.04521">Cain &amp; D'Aloisio (2024)</a>.</figcaption>
+      </figure>
 
       <h2>Further tests</h2>
-      <p class="placeholder">Other checks of accuracy and convergence.</p>
+      <ul class="points">
+        <li><strong>Ionization fronts in large cells.</strong> The thin moving-screen treatment of ionization fronts used in generalized opacity mode holds for cells that are large compared with the width of the front.</li>
+        <li><strong>Ray merging.</strong> Merging rays makes runs about 7 times faster and halves the memory, while changing the global ionized fraction and mean photoionization rate by only 1-2%.</li>
+        <li><strong>Regression test.</strong> A small (50<sup>3</sup>-cell) version of the RadHydro comparison, covering both opacity modes, is run with a pass/fail check against stored reference outputs whenever the code changes.</li>
+      </ul>
     </div>
   </main>
 

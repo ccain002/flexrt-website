@@ -65,3 +65,18 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 30px; color: var(--m
 
 /* placeholders inside a card: no second box */
 .card .placeholder { border: none; padding: 0; background: none; }
+
+/* figures, tables, lists and code (content pages) */
+figure { margin: 1.4em 0; background: #fff; padding: 10px; border-radius: 6px; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { color: #333; font-size: 0.88em; margin-top: 8px; line-height: 1.45; }
+figcaption a { color: #b35c00; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.95em; }
+th, td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; }
+th { background: var(--panel); color: var(--accent2); font-weight: 600; }
+ol.steps li, ul.points li { margin-bottom: 0.45em; }
+code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.9em; color: #f3d9a4; }
+pre { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; overflow-x: auto; font-size: 0.85em; line-height: 1.45; }
+pre code { color: var(--text); }
+.eq { background: var(--panel); border-left: 4px solid var(--accent2); padding: 10px 16px; margin: 1em 0; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em; overflow-x: auto; }
+h3 { margin: 1.4em 0 0.3em; font-size: 1.15em; color: var(--accent); }
