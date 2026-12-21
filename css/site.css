@@ -102,3 +102,8 @@ figure.movie figcaption { color: var(--muted); }
 .person h3 { margin: 0 0 0.1em; }
 .person .role { color: var(--muted); margin: 0 0 0.6em; }
 @media (max-width: 640px) { .person { grid-template-columns: 1fr; } .person img { width: 140px; height: 140px; } }
+
+/* news list (home page) */
+.news-list { padding-left: 1.2em; }
+.news-list li { margin-bottom: 0.6em; }
+.news-list strong { color: var(--accent2); }
